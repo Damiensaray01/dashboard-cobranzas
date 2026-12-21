@@ -8,6 +8,11 @@ import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, 
   LineChart, Line, CartesianGrid, LabelList, Legend
 } from 'recharts';
+import { 
+  Users, RefreshCw, MessageSquare, DollarSignIcon, Share2, 
+  Sparkles, Sun, Moon, ArrowRight, ShieldCheck, CreditCard, AlertCircle, BarChart3, LineChart as LineChartIcon, RefreshCw as RefreshIcon, Award, TrendingUp, Target,
+  Lock, KeyRound, Eye, EyeOff, ShieldAlert, CheckSquare, Square, CheckCircle2 // <-- AGREGAR AQUÍ
+} from 'lucide-react';
 
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyl6kWt93RDqV9m8TRKD1BaS_VClcsByvDu15ELIj75jqByUab9pEtxJDdHMGWdXABC5w/exec";
 const CLAVE_ACCESO = "ADMB2027*1";
@@ -44,6 +49,7 @@ const DATOS_EMISION_OFICIAL_DRIVE = {
     banesco: 0, montoBanesco: 0.00,
     banfanb: 0, montoBanfanb: 0.00
   }
+  
 };
 
 const ASESORES_DATA_DEFAULT = [
@@ -644,9 +650,10 @@ export default function App() {
               <button onClick={() => setSubCategoria("cobranzas")} style={{ padding: '6px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: '600', cursor: 'pointer', border: 'none', backgroundColor: subCategoria === "cobranzas" ? '#1e3a8a' : 'transparent', color: subCategoria === "cobranzas" ? '#ffffff' : tema.subtexto }}>💳 Cobranzas</button>
               <button onClick={() => setSubCategoria("asesores")} style={{ padding: '6px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: '600', cursor: 'pointer', border: 'none', backgroundColor: subCategoria === "asesores" ? '#1e3a8a' : 'transparent', color: subCategoria === "asesores" ? '#ffffff' : tema.subtexto }}>👥 Asesores</button>
               <button onClick={() => setSubCategoria("recurrencia")} style={{ padding: '6px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: 'bold', cursor: 'pointer', border: 'none', backgroundColor: subCategoria === "recurrencia" ? '#eab308' : 'transparent', color: subCategoria === "recurrencia" ? '#0f172a' : '#eab308' }}>🔄 Seguimiento de Emisiones y Recurrencia</button>
+              <button onClick={() => setSubCategoria("presupuesto")} style={{ padding: '6px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: 'bold', cursor: 'pointer', border: 'none', backgroundColor: subCategoria === "presupuesto" ? '#0284c7' : 'transparent', color: subCategoria === "presupuesto" ? '#ffffff' : tema.subtexto }}>🎯 Presupuesto y Generadas</button>
             </div>
 
-            {subCategoria !== "recurrencia" && (
+             {subCategoria !== "recurrencia" && subCategoria !== "presupuesto" && (
               <div style={{ display: 'flex', gap: '4px', backgroundColor: tema.card, padding: '3px', borderRadius: '8px', border: `1px solid ${tema.border}`, flexWrap: 'wrap' }}>
                 {listaMeses.map((mes) => (
                   <button key={mes} onClick={() => setMesActual(mes)} style={{ padding: '5px 12px', borderRadius: '6px', fontSize: '12px', fontWeight: '500', cursor: 'pointer', border: 'none', backgroundColor: mesActual === mes ? '#1e3a8a' : 'transparent', color: mesActual === mes ? '#ffffff' : tema.subtexto }}>{mes}</button>
@@ -654,6 +661,209 @@ export default function App() {
               </div>
             )}
           </div>
+
+          
+          {/* ========================================================================= */}
+          {/* 6. SECCIÓN: PRESUPUESTO Y GENERADAS (COLUMNAS BO A BT)                    */}
+          {/* ========================================================================= */}
+          {subCategoria === "presupuesto" && (
+            <div style={{ display: 'grid', gap: '20px', width: '100%' }}>
+              
+              {/* TARJETAS EJECUTIVAS SUPERIORES */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
+                <div style={{ background: 'linear-gradient(135deg, #0f172a, #1e3a8a)', borderRadius: '14px', padding: '18px', color: '#fff', borderLeft: '4px solid #38bdf8', boxShadow: '0 4px 15px rgba(0,0,0,0.1)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <p style={{ fontSize: '11px', textTransform: 'uppercase', fontWeight: 'bold', margin: 0, color: '#93c5fd' }}>Presupuesto de Ventas</p>
+                    <Target style={{ width: '18px', height: '18px', color: '#38bdf8' }} />
+                  </div>
+                  <h3 style={{ fontSize: '26px', fontWeight: '800', margin: '8px 0 0 0' }}>{formatearNumero(totalPresupuestoVentas)}</h3>
+                  <p style={{ fontSize: '11px', color: '#94a3b8', margin: '4px 0 0 0' }}>Meta acumulada periodo</p>
+                </div>
+
+                <div style={{ background: 'linear-gradient(135deg, #0f172a, #1e3a8a)', borderRadius: '14px', padding: '18px', color: '#fff', borderLeft: '4px solid #eab308', boxShadow: '0 4px 15px rgba(0,0,0,0.1)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <p style={{ fontSize: '11px', textTransform: 'uppercase', fontWeight: 'bold', margin: 0, color: '#fde047' }}>Ventas Generadas</p>
+                    <TrendingUp style={{ width: '18px', height: '18px', color: '#eab308' }} />
+                  </div>
+                  <h3 style={{ fontSize: '26px', fontWeight: '800', margin: '8px 0 0 0', color: '#fde047' }}>{formatearNumero(totalVentasGeneradasCols)}</h3>
+                  <p style={{ fontSize: '11px', color: '#94a3b8', margin: '4px 0 0 0' }}>
+                    Cumplimiento Global: <strong>{totalPresupuestoVentas > 0 ? ((totalVentasGeneradasCols / totalPresupuestoVentas) * 100).toFixed(2).replace('.', ',') : 0}%</strong>
+                  </p>
+                </div>
+
+                <div style={{ background: 'linear-gradient(135deg, #0f172a, #1e3a8a)', borderRadius: '14px', padding: '18px', color: '#fff', borderLeft: '4px solid #10b981', boxShadow: '0 4px 15px rgba(0,0,0,0.1)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <p style={{ fontSize: '11px', textTransform: 'uppercase', fontWeight: 'bold', margin: 0, color: '#6ee7b7' }}>Ventas Pagadas</p>
+                    <CheckCircle2 style={{ width: '18px', height: '18px', color: '#10b981' }} />
+                  </div>
+                  <h3 style={{ fontSize: '26px', fontWeight: '800', margin: '8px 0 0 0', color: '#10b981' }}>{formatearNumero(totalVentasPagadas)}</h3>
+                  <p style={{ fontSize: '11px', color: '#94a3b8', margin: '4px 0 0 0' }}>
+                    Efectividad Recaudación: <strong>{totalVentasGeneradasCols > 0 ? ((totalVentasPagadas / totalVentasGeneradasCols) * 100).toFixed(2).replace('.', ',') : 0}%</strong>
+                  </p>
+                </div>
+
+                <div style={{ background: 'linear-gradient(135deg, #0f172a, #1e3a8a)', borderRadius: '14px', padding: '18px', color: '#fff', borderLeft: '4px solid #f97316', boxShadow: '0 4px 15px rgba(0,0,0,0.1)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <p style={{ fontSize: '11px', textTransform: 'uppercase', fontWeight: 'bold', margin: 0, color: '#fdba74' }}>Presupuesto Pagadas</p>
+                    <CreditCard style={{ width: '18px', height: '18px', color: '#f97316' }} />
+                  </div>
+                  <h3 style={{ fontSize: '26px', fontWeight: '800', margin: '8px 0 0 0' }}>{formatearNumero(totalPresupuestoPagadas)}</h3>
+                  <p style={{ fontSize: '11px', color: '#94a3b8', margin: '4px 0 0 0' }}>Cierre Diciembre estipulado: 356</p>
+                </div>
+              </div>
+
+              {/* GRÁFICOS COMPARATIVOS */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '16px' }}>
+                <div style={{ backgroundColor: tema.card, padding: '20px', borderRadius: '14px', border: `1px solid ${tema.border}` }}>
+                  <h4 style={{ fontSize: '13px', fontWeight: 'bold', color: tema.texto, margin: '0 0 14px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <BarChart3 style={{ width: '16px', height: '16px', color: '#38bdf8' }} />
+                    Comparativa Presupuesto vs Ventas Generadas (Unidades)
+                  </h4>
+                  <div style={{ height: '230px', width: '100%' }}>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={dataPresupuestoTabla} margin={{ top: 20, right: 10, left: -10, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" stroke={tema.border} />
+                        <XAxis dataKey="mes" stroke={tema.subtexto} fontSize={11} fontWeight="bold" />
+                        <YAxis stroke={tema.subtexto} fontSize={10} />
+                        <Tooltip contentStyle={{ backgroundColor: tema.card, borderColor: tema.border, borderRadius: '8px', color: tema.texto, fontSize: '12px' }} />
+                        <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '6px' }} />
+                        <Bar dataKey="presupuestoVentas" fill="#38bdf8" name="Presupuesto Ventas" radius={[4, 4, 0, 0]}>
+                          <LabelList dataKey="presupuestoVentas" position="top" fill={tema.texto} fontSize={10} fontWeight="bold" />
+                        </Bar>
+                        <Bar dataKey="ventasGeneradas" fill="#eab308" name="Ventas Generadas" radius={[4, 4, 0, 0]}>
+                          <LabelList dataKey="ventasGeneradas" position="top" fill={tema.texto} fontSize={10} fontWeight="bold" />
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+
+                <div style={{ backgroundColor: tema.card, padding: '20px', borderRadius: '14px', border: `1px solid ${tema.border}` }}>
+                  <h4 style={{ fontSize: '13px', fontWeight: 'bold', color: tema.texto, margin: '0 0 14px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <LineChartIcon style={{ width: '16px', height: '16px', color: '#10b981' }} />
+                    Desempeño de Cumplimiento Ventas Generadas (%)
+                  </h4>
+                  <div style={{ height: '230px', width: '100%' }}>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart 
+                        data={dataPresupuestoTabla.map(d => ({
+                          ...d,
+                          numPct: Number(String(d.pctCumplimientoGeneradas).replace('%', '').replace(',', '.')) || 0
+                        }))} 
+                        margin={{ top: 20, right: 10, left: -10, bottom: 5 }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" stroke={tema.border} />
+                        <XAxis dataKey="mes" stroke={tema.subtexto} fontSize={11} fontWeight="bold" />
+                        <YAxis stroke={tema.subtexto} fontSize={10} unit="%" />
+                        <Tooltip contentStyle={{ backgroundColor: tema.card, borderColor: tema.border, borderRadius: '8px', color: tema.texto, fontSize: '12px' }} />
+                        <Bar dataKey="numPct" fill="#10b981" name="% Cumplimiento Ventas Gen." radius={[4, 4, 0, 0]}>
+                          <LabelList dataKey="pctCumplimientoGeneradas" position="top" fill={tema.texto} fontSize={10} fontWeight="bold" />
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+              </div>
+
+              
+              {/* TABLA PRINCIPAL EXACTA AL GOOGLE SHEET (COLUMNAS BO A BT) */}
+              <div style={{ backgroundColor: tema.card, borderRadius: '16px', padding: '24px', border: `1px solid ${tema.border}`, boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', borderBottom: `1px solid ${tema.border}`, paddingBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <Target style={{ width: '22px', height: '22px', color: '#0284c7' }} />
+                    <div>
+                      <h3 style={{ fontSize: '16px', fontWeight: 'bold', color: tema.texto, margin: 0, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                        MATRIZ DE PRESUPUESTO Y VENTAS GENERADAS (COLUMNAS BO A BT)
+                      </h3>
+                      <p style={{ fontSize: '11px', color: tema.subtexto, margin: '2px 0 0 0' }}>
+                        Comparativa oficial entre cuota de ventas asignada, generación real y recaudación de cartera
+                      </p>
+                    </div>
+                  </div>
+                  <span style={{ backgroundColor: 'rgba(2, 132, 199, 0.15)', color: '#0284c7', border: '1px solid rgba(2, 132, 199, 0.3)', padding: '4px 12px', borderRadius: '8px', fontWeight: 'bold', fontSize: '11px' }}>
+                    Hoja: Consolidado Mensual
+                  </span>
+                </div>
+
+                <div style={{ overflowX: 'auto', width: '100%' }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'center', fontSize: '12px' }}>
+                    <thead>
+                      <tr style={{ borderBottom: `2px solid ${tema.border}`, backgroundColor: temaOscuro ? 'rgba(2, 132, 199, 0.12)' : 'rgba(2, 132, 199, 0.05)', color: tema.texto }}>
+                        <th style={{ padding: '12px 10px', textAlign: 'left', fontWeight: '800' }}>MES</th>
+                        <th style={{ padding: '12px 10px', color: '#38bdf8' }}>Presupuesto de Ventas (BO)</th>
+                        <th style={{ padding: '12px 10px', color: '#eab308' }}>Ventas Generadas (BP)</th>
+                        <th style={{ padding: '12px 10px', color: '#f97316' }}>Presupuesto Pagadas (BQ)</th>
+                        <th style={{ padding: '12px 10px', color: '#10b981' }}>Ventas Pagadas (BR)</th>
+                        <th style={{ padding: '12px 10px', color: '#38bdf8' }}>% Cumplimiento Ventas Generadas (BS)</th>
+                        <th style={{ padding: '12px 10px', color: '#10b981' }}>% Cumplimiento de Cobro (BT)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {dataPresupuestoTabla.map((row, idx) => (
+                        <tr key={idx} style={{ borderBottom: `1px solid ${tema.border}`, backgroundColor: idx % 2 === 0 ? 'transparent' : (temaOscuro ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.01)') }}>
+                          <td style={{ padding: '14px 10px', textAlign: 'left', fontWeight: 'bold', color: tema.texto }}>
+                            {row.mes}
+                          </td>
+                          <td style={{ padding: '14px 10px', fontWeight: 'bold', color: '#38bdf8' }}>
+                            {formatearNumero(row.presupuestoVentas)}
+                          </td>
+                          <td style={{ padding: '14px 10px', fontWeight: 'bold', color: '#eab308' }}>
+                            {formatearNumero(row.ventasGeneradas)}
+                          </td>
+                          <td style={{ padding: '14px 10px', fontWeight: 'bold', color: '#f97316' }}>
+                            {formatearNumero(row.presupuestoPagadas)}
+                          </td>
+                          <td style={{ padding: '14px 10px', fontWeight: 'bold', color: '#10b981' }}>
+                            {formatearNumero(row.ventasPagadas)}
+                          </td>
+                          <td style={{ padding: '14px 10px', fontWeight: '800', color: '#38bdf8' }}>
+                            {row.pctCumplimientoGeneradas}
+                          </td>
+                          <td style={{ padding: '14px 10px', fontWeight: '800', color: '#10b981' }}>
+                            {row.pctCumplimientoCobro}
+                          </td>
+                        </tr>
+                      ))}
+
+                      {/* FILA DE TOTALES */}
+                      <tr style={{ borderTop: `2px solid ${tema.border}`, backgroundColor: tema.bg, fontWeight: 'bold' }}>
+                        <td style={{ padding: '16px 10px', textAlign: 'left', color: '#0284c7', fontWeight: '800' }}>
+                          TOTAL ACUMULADO
+                        </td>
+                        <td style={{ padding: '16px 10px', color: '#38bdf8', fontSize: '13px' }}>
+                          {formatearNumero(totalPresupuestoVentas)}
+                        </td>
+                        <td style={{ padding: '16px 10px', color: '#eab308', fontSize: '13px' }}>
+                          {formatearNumero(totalVentasGeneradasCols)}
+                        </td>
+                        <td style={{ padding: '16px 10px', color: '#f97316', fontSize: '13px' }}>
+                          {formatearNumero(totalPresupuestoPagadas)}
+                        </td>
+                        <td style={{ padding: '16px 10px', color: '#10b981', fontSize: '13px' }}>
+                          {formatearNumero(totalVentasPagadas)}
+                        </td>
+                        <td style={{ padding: '16px 10px', color: '#38bdf8', fontSize: '13px' }}>
+                          {totalPresupuestoVentas > 0 ? ((totalVentasGeneradasCols / totalPresupuestoVentas) * 100).toFixed(2).replace('.', ',') + '%' : '0,00%'}
+                        </td>
+                        <td style={{ padding: '16px 10px', color: '#10b981', fontSize: '13px' }}>
+                          {totalPresupuestoPagadas > 0 ? ((totalVentasPagadas / totalPresupuestoPagadas) * 100).toFixed(2).replace('.', ',') + '%' : '0,00%'}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div style={{ marginTop: '20px', backgroundColor: tema.iaBg, border: `1px solid ${tema.iaBorder}`, borderRadius: '12px', padding: '14px 18px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <Sparkles style={{ width: '20px', height: '20px', color: tema.iaTexto, flexShrink: 0 }} />
+                  <p style={{ fontSize: '12px', color: tema.texto, margin: 0, lineHeight: '1.4' }}>
+                    <strong>Análisis Operativo de Cumplimiento:</strong> Noviembre representó el punto más alto del periodo con un <strong>116,31% de cumplimiento</strong> en ventas generadas (606 sobre 521 asignadas). En Diciembre se activó formalmente el presupuesto de ventas pagadas con una meta de 356 unidades, alcanzando hasta la fecha 95 cobradas (26,69%).
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          )}
+
 
           {/* ========================================================================= */}
           {/* 5. SECCIÓN: RECURRENCIA (EMISIONES SUPLANTADAS CON DATOS REALES DEL DRIVE) */}
