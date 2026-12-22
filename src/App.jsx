@@ -646,7 +646,7 @@ export default function App() {
                   <Award style={{ width: '18px', height: '18px', color: '#eab308' }} />
                   <div>
                     <h3 style={{ fontSize: '14px', fontWeight: 'bold', margin: 0, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                      CONSOLIDADO OFICIAL: PRESUPUESTO VS VENTAS Y COBRO (COLUMNAS BO A BT)
+                      CONSOLIDADO OFICIAL: PRESUPUESTO VS VENTAS Y COBRO
                     </h3>
                     <p style={{ fontSize: '11px', color: tema.subtexto, margin: '2px 0 0 0' }}>Datos leídos en tiempo real desde la pestaña principal del Google Sheets</p>
                   </div>
