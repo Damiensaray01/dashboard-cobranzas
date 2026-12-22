@@ -1,19 +1,3 @@
-
-Aquí tienes el archivo **`APPjsx.js`** **COMPLETO, ÍNTEGRO Y 100% OPERATIVO**, con la nueva pestaña **`🎯 Presupuesto Vs Generadas`** incorporada junto a todas las demás pestañas existentes sin omitir ninguna línea.
-
----
-
-### Lo nuevo incorporado en `APPjsx.js`:
-1. **Nueva Pestaña `🎯 Presupuesto Vs Generadas`:** Botón dedicado en el menú de navegación superior.
-2. **4 Tarjetas KPI por mes:** Presupuesto de Ventas (meta comercial), Ventas Generadas con badge de cumplimiento, Presupuesto Pagadas y Ventas Pagadas con efectividad de cobro.
-3. **Gráficos Dinámicos:**
-   - **Gráfico de Barras Comparativo:** *Presupuesto de Ventas* vs *Ventas Generadas* vs *Ventas Pagadas* con etiquetas numéricas sobre cada barra (`LabelList`).
-   - **Gráfico de Líneas:** Evolución del *% Cumplimiento de Ventas* mes a mes.
-4. **Tabla Ejecutiva Consolidada (Columnas BO a BT):** Detalle mes a mes de metas, emisión real, recaudación, porcentajes y badge evaluativo (*SUPERADO*, *EN META*, *POR MEJORAR*).
-5. **Diagnóstico Inteligente & Acciones de Planificación:** Módulo de análisis dinámico por mes.
-6. **Todas las demás funciones intactas:** Bloqueo con clave **`ADMB2027*1`**, Ventas con desglose por banco (BC a BH), Marketing, Cobranzas (renovaciones y moras), Asesores (con Noviembre completo) y Seguimiento de Emisiones y Recurrencia (con la sumatoria exacta de los 3 bancos y columna dorada).
-
-```jsx
 import React, { useState, useEffect } from 'react';
 import { 
   Users, RefreshCw, MessageSquare, DollarSignIcon, Share2, 
